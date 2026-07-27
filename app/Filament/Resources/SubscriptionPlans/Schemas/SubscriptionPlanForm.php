@@ -46,7 +46,7 @@ class SubscriptionPlanForm
                     ->label('Tip')
                     ->options([
                         'monthly' => 'Aylıq',
-                        'yearly' => 'İllik',
+                        'yearly' => 'Paket',
                     ])
                     ->required(),
 
