@@ -11,6 +11,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Schema;
 
 class VacancyForm
@@ -21,13 +22,27 @@ class VacancyForm
             ->components([
                 Section::make('Əsas Məlumatlar')
                     ->schema([
+                        Tabs::make('Vakansiya Adı')
+                            ->tabs([
+                                Tabs\Tab::make('Azərbaycan')->schema([
+                                    TextInput::make('name.az')
+                                        ->label('Vakansiya Adı (AZ)')
+                                        ->required()
+                                        ->maxLength(255),
+                                ]),
+                                Tabs\Tab::make('English')->schema([
+                                    TextInput::make('name.en')
+                                        ->label('Vakansiya Adı (EN)')
+                                        ->maxLength(255),
+                                ]),
+                                Tabs\Tab::make('Русский')->schema([
+                                    TextInput::make('name.ru')
+                                        ->label('Vakansiya Adı (RU)')
+                                        ->maxLength(255),
+                                ]),
+                            ])->columnSpanFull(),
+
                         Grid::make(3)->schema([
-
-                            TextInput::make('name')
-                                ->label('Vakansiya Adı')
-                                ->required()
-                                ->maxLength(255),
-
                             Select::make('company_id')
                                 ->label('Şirkət')
                                 ->relationship('company', 'name')
@@ -132,16 +147,45 @@ class VacancyForm
                             ->directory('vacancies/banners')
                             ->columnSpanFull(),
 
-                        Grid::make(2)->schema([
-                            RichEditor::make('requirements')
-                                ->label('Tələblər')
-                                ->required(),
+                        Tabs::make('Tələblər')
+                            ->tabs([
+                                Tabs\Tab::make('Azərbaycan')->schema([
+                                    RichEditor::make('requirements.az')
+                                        ->label('Tələblər (AZ)')
+                                        ->required()
+                                        ->columnSpanFull(),
+                                ]),
+                                Tabs\Tab::make('English')->schema([
+                                    RichEditor::make('requirements.en')
+                                        ->label('Tələblər (EN)')
+                                        ->columnSpanFull(),
+                                ]),
+                                Tabs\Tab::make('Русский')->schema([
+                                    RichEditor::make('requirements.ru')
+                                        ->label('Tələblər (RU)')
+                                        ->columnSpanFull(),
+                                ]),
+                            ])->columnSpanFull(),
 
-                            RichEditor::make('description')
-                                ->label('Təsvir')
-                                ->required(),
-
-                        ]),
+                        Tabs::make('Təsvir')
+                            ->tabs([
+                                Tabs\Tab::make('Azərbaycan')->schema([
+                                    RichEditor::make('description.az')
+                                        ->label('Təsvir (AZ)')
+                                        ->required()
+                                        ->columnSpanFull(),
+                                ]),
+                                Tabs\Tab::make('English')->schema([
+                                    RichEditor::make('description.en')
+                                        ->label('Təsvir (EN)')
+                                        ->columnSpanFull(),
+                                ]),
+                                Tabs\Tab::make('Русский')->schema([
+                                    RichEditor::make('description.ru')
+                                        ->label('Təsvir (RU)')
+                                        ->columnSpanFull(),
+                                ]),
+                            ])->columnSpanFull(),
                     ])->columnSpanFull(),
 
                 Section::make('Tənzimləmələr')

@@ -32,6 +32,9 @@ class Vacancy extends Model
     ];
 
     protected $casts = [
+        'name' => 'array',
+        'requirements' => 'array',
+        'description' => 'array',
         'expire_date' => 'datetime',
         'is_active' => 'boolean',
         'is_premium' => 'boolean',

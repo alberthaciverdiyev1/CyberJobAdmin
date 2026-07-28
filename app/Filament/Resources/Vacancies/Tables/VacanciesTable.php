@@ -18,9 +18,11 @@ class VacanciesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('name.az')
                     ->label('Vakansiya')
-                    ->searchable()
+                    ->searchable(query: function ($query, string $search) {
+                        return $query->where('vacancies.name->>az', 'ilike', "%{$search}%");
+                    })
                     ->words(6),
                 TextColumn::make('company.name')
                     ->label('Şirkət')

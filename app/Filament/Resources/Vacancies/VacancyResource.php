@@ -21,7 +21,7 @@ class VacancyResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBriefcase;
 
-    protected static ?string $recordTitleAttribute = 'name';
+    protected static ?string $recordTitleAttribute = 'name->az';
 
     protected static string|\UnitEnum|null $navigationGroup = 'İşlər';
 
