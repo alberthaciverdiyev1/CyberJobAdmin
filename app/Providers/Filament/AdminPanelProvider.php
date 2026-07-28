@@ -40,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('CyberJob')
             ->darkMode(false)
             ->breadcrumbs(false)
+            ->globalSearch(false)
             ->colors([
                 'primary' => Color::hex('#2563EB'),
                 'gray' => Color::Slate,
