@@ -95,7 +95,10 @@ class CompanyForm
                                 Toggle::make('is_verified')
                                     ->label('Təsdiqlənmiş')
                                     ->onColor('success')
-                                    ->extraAttributes(['class' => 'mt-8']),
+                                    ->extraAttributes(['class' => 'mt-8'])
+                                    ->afterStateUpdated(function ($state, $set): void {
+                                        $set('verified_at', $state ? now()->toDateTimeString() : null);
+                                    }),
 
                                 Toggle::make('is_active')
                                     ->label('Aktiv')

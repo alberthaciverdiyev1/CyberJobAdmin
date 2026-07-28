@@ -12,7 +12,17 @@ class Company extends Model
         'about' => 'array',
         'is_verified' => 'boolean',
         'is_active' => 'boolean',
+        'verified_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $company) {
+            if ($company->isDirty('is_verified')) {
+                $company->verified_at = $company->is_verified ? now() : null;
+            }
+        });
+    }
     public function category()
     {
         return $this->belongsTo(CompanyCategory::class, 'category_id');
