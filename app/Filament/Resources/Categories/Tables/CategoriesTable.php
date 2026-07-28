@@ -59,16 +59,35 @@ class CategoriesTable
             return null;
         }
 
-        $iconName = str_replace('fas-', '', $record->icon);
-        $iconPath = resource_path('icons/blade-fontawesome/solid/' . $iconName . '.svg');
+        $prefixMap = [
+            'fas-' => 'solid',
+            'far-' => 'regular',
+            'fab-' => 'brands',
+        ];
+
+        $iconValue = $record->icon;
+        $directory = null;
+
+        foreach ($prefixMap as $prefix => $dir) {
+            if (str_starts_with($iconValue, $prefix)) {
+                $iconName = substr($iconValue, strlen($prefix));
+                $directory = $dir;
+                break;
+            }
+        }
+
+        if (! $directory) {
+            return new HtmlString(e($iconValue));
+        }
+
+        $iconPath = resource_path('icons/blade-fontawesome/' . $directory . '/' . $iconName . '.svg');
 
         if (! file_exists($iconPath)) {
-            return new HtmlString(e($record->icon));
+            return new HtmlString(e($iconValue));
         }
 
         $svg = file_get_contents($iconPath);
 
-        // Add explicit width/height so the SVG renders inline properly
         $svg = str_replace(
             '<svg',
             '<svg width="24" height="24"',

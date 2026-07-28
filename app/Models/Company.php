@@ -10,6 +10,8 @@ class Company extends Model
     protected $fillable = ['name', 'email', 'phone', 'address','short_address','founded_year', 'about', 'logo', 'cover_image', 'banner_image', 'category_id', 'is_verified', 'is_active'];
     protected $casts = [
         'about' => 'array',
+        'is_verified' => 'boolean',
+        'is_active' => 'boolean',
     ];
     public function category()
     {
