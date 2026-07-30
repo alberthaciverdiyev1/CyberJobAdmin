@@ -29,7 +29,7 @@ class CategoryForm
 
                 Select::make('icon')
                     ->label('İkon')
-                    ->options(fn (): array => self::getFontAwesomeIcons())
+                    ->options(fn (): array => self::getPhosphorIcons())
                     ->allowHtml()
                     ->native(false)
                     ->searchable()
@@ -48,58 +48,45 @@ class CategoryForm
             ]);
     }
 
-    private static function getFontAwesomeIcons(): array
+    private static function getPhosphorIcons(): array
     {
-        $sets = [
-            'fas' => ['dir' => 'solid', 'label' => 'Solid'],
-            'far' => ['dir' => 'regular', 'label' => 'Regular'],
-            'fab' => ['dir' => 'brands', 'label' => 'Brands'],
-        ];
-
+        $svgPath = base_path('vendor/codeat3/blade-phosphor-icons/resources/svg');
         $icons = [];
 
-        foreach ($sets as $prefix => $set) {
-            $path = resource_path('icons/blade-fontawesome/' . $set['dir']);
+        if (!is_dir($svgPath)) {
+            return $icons;
+        }
 
-            if (!is_dir($path)) {
-                continue;
-            }
+        $files = scandir($svgPath);
+        sort($files);
 
-            $files = scandir($path);
-            sort($files);
+        foreach ($files as $file) {
+            if (str_ends_with($file, '-bold.svg')) {
+                $name = pathinfo($file, PATHINFO_FILENAME);
+                $value = 'ph-' . $name;
 
-            foreach ($files as $file) {
-                if (pathinfo($file, PATHINFO_EXTENSION) === 'svg') {
-                    $name = pathinfo($file, PATHINFO_FILENAME);
-                    $value = $prefix . '-' . $name;
+                $svgContent = file_get_contents($svgPath . '/' . $file);
+                $displayName = self::formatIconName($name);
+                $badge = '<span class="text-xs text-gray-400 font-mono ml-auto">Phosphor</span>';
 
-                    $svgContent = file_get_contents($path . '/' . $file);
-                    $label = self::formatIconLabel($name, $svgContent, $set['label']);
-                    $icons[$value] = $label;
-                }
+                $icons[$value] = '<div class="flex items-center gap-3 w-full">'
+                    . '<span style="width:20px;height:20px;display:inline-flex;align-items:center;color:rgb(107,114,128);flex-shrink:0">'
+                    . $svgContent
+                    . '</span>'
+                    . '<span>' . $displayName . '</span>'
+                    . $badge
+                    . '</div>';
             }
         }
 
         return $icons;
     }
 
-    private static function formatIconLabel(string $name, string $svg, string $group = ''): string
-    {
-        $badge = $group ? '<span class="text-xs text-gray-400 font-mono ml-auto">' . $group . '</span>' : '';
-        return '<div class="flex items-center gap-3 w-full">'
-            . '<span style="width:20px;height:20px;display:inline-flex;align-items:center;color:rgb(107,114,128);flex-shrink:0">'
-            . $svg
-            . '</span>'
-            . '<span>' . self::formatIconName($name) . '</span>'
-            . $badge
-            . '</div>';
-    }
-
-
-
     private static function formatIconName(string $name): string
     {
-        return str($name)
+        // Remove trailing -bold or other style suffixes for display
+        $display = preg_replace('/-(bold|fill|light|thin|duotone)$/', '', $name);
+        return str($display)
             ->replace(['-', '_'], ' ')
             ->title();
     }

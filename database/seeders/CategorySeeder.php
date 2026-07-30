@@ -10,16 +10,16 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $parentCategories = [
-            ['az' => 'Texnologiya', 'en' => 'Technology', 'icon' => 'fas-display'],
-            ['az' => 'Biznes və İdarəetmə', 'en' => 'Business & Management', 'icon' => 'fas-briefcase'],
-            ['az' => 'Maliyyə', 'en' => 'Finance', 'icon' => 'fas-dollar-sign'],
-            ['az' => 'Səhiyyə', 'en' => 'Healthcare', 'icon' => 'fas-heart'],
-            ['az' => 'Təhsil', 'en' => 'Education', 'icon' => 'fas-graduation-cap'],
-            ['az' => 'İnşaat və Daşınmaz Əmlak', 'en' => 'Construction & Real Estate', 'icon' => 'fas-building'],
-            ['az' => 'Marketinq və PR', 'en' => 'Marketing & PR', 'icon' => 'fas-bullhorn'],
-            ['az' => 'Logistika və Nəqliyyat', 'en' => 'Logistics & Transportation', 'icon' => 'fas-truck'],
-            ['az' => 'Xidmət Sektoru', 'en' => 'Service Sector', 'icon' => 'fas-hand'],
-            ['az' => 'Hüquq və Hüquqşünaslıq', 'en' => 'Legal & Law', 'icon' => 'fas-scale-balanced'],
+            ['az' => 'Texnologiya', 'en' => 'Technology', 'icon' => 'ph-monitor-bold'],
+            ['az' => 'Biznes və İdarəetmə', 'en' => 'Business & Management', 'icon' => 'ph-briefcase-bold'],
+            ['az' => 'Maliyyə', 'en' => 'Finance', 'icon' => 'ph-currency-dollar-bold'],
+            ['az' => 'Səhiyyə', 'en' => 'Healthcare', 'icon' => 'ph-heart-bold'],
+            ['az' => 'Təhsil', 'en' => 'Education', 'icon' => 'ph-graduation-cap-bold'],
+            ['az' => 'İnşaat və Daşınmaz Əmlak', 'en' => 'Construction & Real Estate', 'icon' => 'ph-building-bold'],
+            ['az' => 'Marketinq və PR', 'en' => 'Marketing & PR', 'icon' => 'ph-megaphone-bold'],
+            ['az' => 'Logistika və Nəqliyyat', 'en' => 'Logistics & Transportation', 'icon' => 'ph-truck-bold'],
+            ['az' => 'Xidmət Sektoru', 'en' => 'Service Sector', 'icon' => 'ph-hand-bold'],
+            ['az' => 'Hüquq və Hüquqşünaslıq', 'en' => 'Legal & Law', 'icon' => 'ph-scales-bold'],
         ];
 
         $childCategories = [

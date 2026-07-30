@@ -59,28 +59,14 @@ class CategoriesTable
             return null;
         }
 
-        $prefixMap = [
-            'fas-' => 'solid',
-            'far-' => 'regular',
-            'fab-' => 'brands',
-        ];
-
         $iconValue = $record->icon;
-        $directory = null;
 
-        foreach ($prefixMap as $prefix => $dir) {
-            if (str_starts_with($iconValue, $prefix)) {
-                $iconName = substr($iconValue, strlen($prefix));
-                $directory = $dir;
-                break;
-            }
-        }
-
-        if (! $directory) {
+        if (! str_starts_with($iconValue, 'ph-')) {
             return new HtmlString(e($iconValue));
         }
 
-        $iconPath = resource_path('icons/blade-fontawesome/' . $directory . '/' . $iconName . '.svg');
+        $iconName = substr($iconValue, 3); // Remove 'ph-' prefix
+        $iconPath = base_path('vendor/codeat3/blade-phosphor-icons/resources/svg/' . $iconName . '.svg');
 
         if (! file_exists($iconPath)) {
             return new HtmlString(e($iconValue));
