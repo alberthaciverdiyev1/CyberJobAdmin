@@ -28,7 +28,7 @@ class CompanyForm
                             TextInput::make('email')
                                 ->email()
                                 ->required(),
-                            TextInput::make('phone')->tel(),
+                            TextInput::make('phone'),
                             Textarea::make('address')->label('Ünvan')->columnSpanFull(),
                             TextInput::make('short_address')->label('Qisa Ünvan')->nullable(),
                             TextInput::make('founded_year')->label('Təsis tarixi(il)')->nullable()->numeric(),
