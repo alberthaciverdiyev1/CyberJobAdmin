@@ -24,6 +24,19 @@ class Banner extends Model
                     ->where('is_active', true)
                     ->update(['is_active' => false]);
             }
+
+            if ($banner->location === 'small' && $banner->is_active) {
+                static::where('id', '!=', $banner->id)
+                    ->where('location', 'small')
+                    ->where('is_active', true)
+                    ->update(['is_active' => false]);
+            }
+            if ($banner->location === 'large' && $banner->is_active) {
+                static::where('id', '!=', $banner->id)
+                    ->where('location', 'large')
+                    ->where('is_active', true)
+                    ->update(['is_active' => false]);
+            }
         });
     }
 }
