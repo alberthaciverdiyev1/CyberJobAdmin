@@ -26,10 +26,11 @@ class BannerForm
                 Select::make('location')
                     ->label('Yerləşmə')
                     ->options([
-                        'home_hero' => 'Ana Səhifə Hero',
-                        'small' => 'Vakansiya Səhifəsi',
-                        'medium' => 'Ana Səhifə (3)',
-                        'large' => 'Uzun Banner',
+                        'home_hero'            => 'Ana səhifə - Əsas banner',
+                        'small'                => 'Vakansiya siyahısı - Sol tərəf',
+                        'vacancy_card_between' => 'Elanlararası banner',
+                        'medium'               => 'Ana səhifə - Yuxarı',
+                        'large'                => 'Ana səhifə - Aşağı',
                     ])
                     ->required(),
                 TextInput::make('link')
