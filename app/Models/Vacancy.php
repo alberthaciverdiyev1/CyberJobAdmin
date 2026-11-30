@@ -5,12 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Str;
 
 class Vacancy extends Model
 {
     protected $table = 'vacancies';
 
     protected $fillable = [
+        'slug',
         'name',
         'requirements',
         'description',
@@ -45,6 +47,34 @@ class Vacancy extends Model
         'max_age' => 'integer',
         'view_count' => 'integer',
     ];
+
+    protected static function booted(): void
+    {
+        // Yalnızca yeni eklenen vakansiyalar için slug üretilir;
+        // mevcut (eski) kayıtlar slug'sız kalır ve id ile erişilmeye devam eder.
+        static::creating(function (Vacancy $vacancy) {
+            if (blank($vacancy->slug)) {
+                $vacancy->slug = $vacancy->generateSlug();
+            }
+        });
+    }
+
+    public function generateSlug(): string
+    {
+        $name = $this->name;
+        $base = is_array($name) ? ($name['az'] ?? reset($name)) : $name;
+
+        $slug = Str::slug((string) $base);
+        $slug = $slug !== '' ? $slug : 'vakansiya';
+
+        $original = $slug;
+        $i = 1;
+        while (static::where('slug', $slug)->exists()) {
+            $slug = $original.'-'.$i++;
+        }
+
+        return $slug;
+    }
 
     public function city(): BelongsTo
     {
