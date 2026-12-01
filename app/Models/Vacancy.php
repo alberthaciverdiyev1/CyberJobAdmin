@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OptimizesImages;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -9,6 +10,8 @@ use Illuminate\Support\Str;
 
 class Vacancy extends Model
 {
+    use OptimizesImages;
+
     protected $table = 'vacancies';
 
     protected $fillable = [
@@ -47,6 +50,11 @@ class Vacancy extends Model
         'max_age' => 'integer',
         'view_count' => 'integer',
     ];
+
+    protected function imageOptimizationRules(): array
+    {
+        return ['banner_image' => [1920, 600]];
+    }
 
     protected static function booted(): void
     {

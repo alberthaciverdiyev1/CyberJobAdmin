@@ -17,6 +17,8 @@ class PartnerForm
                     ->label('Şəkil')
                     ->image()
                     ->imageEditor()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                    ->maxSize(5120)
                     ->disk('public')
                     ->directory('partners')
                     ->visibility('public')

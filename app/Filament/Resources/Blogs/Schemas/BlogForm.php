@@ -21,6 +21,8 @@ class BlogForm
                         FileUpload::make('image')
                             ->image()
                             ->imageEditor()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                            ->maxSize(5120)
                             ->directory('blogs')
                             ->disk('public')
                             ->visibility('public')

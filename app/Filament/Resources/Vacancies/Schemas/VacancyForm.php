@@ -144,6 +144,8 @@ class VacancyForm
                         FileUpload::make('banner_image')
                             ->label('Banner Şəkli')
                             ->image()
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                            ->maxSize(5120)
                             ->directory('vacancies/banners')
                             ->columnSpanFull(),
 

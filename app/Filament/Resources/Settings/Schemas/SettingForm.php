@@ -30,6 +30,8 @@ class SettingForm
                                 FileUpload::make('logo')
                                     ->label('Sayt Loqosu')
                                     ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'])
+                                    ->maxSize(5120)
                                     ->directory('settings')
                                     ->visibility('public')
                                     ->imageEditor(),
@@ -40,7 +42,8 @@ class SettingForm
                                     ->directory('settings')
                                     ->visibility('public')
                                     ->imageEditor()
-                                    ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon']),
+                                    ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon'])
+                                    ->maxSize(1024),
 
                                 TextInput::make('phone_number')
                                     ->label('Telefon Nömrəsi')

@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OptimizesImages;
 use Illuminate\Database\Eloquent\Model;
 
 class Banner extends Model
 {
+    use OptimizesImages;
+
     protected $fillable = ['location', 'image', 'link', 'start_at', 'expiration_date', 'is_active', 'is_desktop'];
 
     protected $casts = [
@@ -14,6 +17,11 @@ class Banner extends Model
         'is_active' => 'boolean',
         'is_desktop' => 'boolean',
     ];
+
+    protected function imageOptimizationRules(): array
+    {
+        return ['image' => [1920, 1080]];
+    }
 
     protected static function booted(): void
     {

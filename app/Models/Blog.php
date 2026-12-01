@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OptimizesImages;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class Blog extends Model
 {
+    use OptimizesImages;
     use SoftDeletes;
 
     protected $table = 'blogs';
@@ -20,6 +22,11 @@ class Blog extends Model
         'description' => 'array',
         'is_active' => 'boolean',
     ];
+
+    protected function imageOptimizationRules(): array
+    {
+        return ['image' => [1600, 900]];
+    }
 
     protected static function booted(): void
     {

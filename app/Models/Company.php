@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OptimizesImages;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Company extends Model
 {
+    use OptimizesImages;
+
     protected $table = 'companies';
 
     protected $fillable = ['slug', 'name', 'email', 'phone', 'address', 'short_address', 'founded_year', 'about', 'logo', 'cover_image', 'banner_image', 'category_id', 'is_verified', 'is_active'];
@@ -17,6 +20,14 @@ class Company extends Model
         'is_active' => 'boolean',
         'verified_at' => 'datetime',
     ];
+
+    protected function imageOptimizationRules(): array
+    {
+        return [
+            'logo' => [800, 800],
+            'banner_image' => [1920, 600],
+        ];
+    }
 
     protected static function booted(): void
     {

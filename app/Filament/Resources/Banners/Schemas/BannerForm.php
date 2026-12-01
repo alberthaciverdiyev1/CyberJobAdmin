@@ -17,6 +17,8 @@ class BannerForm
             ->components([
                 FileUpload::make('image')
                     ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                    ->maxSize(5120)
                     ->required()
                     ->disk('public')
                     ->directory('banners')

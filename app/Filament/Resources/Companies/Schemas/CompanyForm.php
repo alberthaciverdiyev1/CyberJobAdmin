@@ -66,12 +66,16 @@ class CompanyForm
                             FileUpload::make('logo')
                                 ->label('Şirkət Logosu')
                                 ->image()
+                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                                ->maxSize(5120)
                                 ->disk('public')
                                 ->visibility('public')
                                 ->directory('companies/logos'),
 
                             FileUpload::make('banner_image')
                                 ->label('Banner Şəkli')
+                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                                ->maxSize(5120)
                                 ->disk('public')
                                 ->visibility('public')
                                 ->image()
