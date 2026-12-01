@@ -4,12 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Blog extends Model
 {
     use SoftDeletes;
+
     protected $table = 'blogs';
-    protected $fillable = ['title', 'description', 'image', 'read_count', 'is_active'];
+
+    protected $fillable = ['slug', 'title', 'description', 'image', 'read_count', 'is_active'];
 
     protected $casts = [
         'image' => 'string',
@@ -17,4 +20,31 @@ class Blog extends Model
         'description' => 'array',
         'is_active' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        // Yeni məqalə üçün avtomatik, unikal slug (soft-deleted kayıtlar dahil).
+        static::creating(function (self $blog) {
+            if (blank($blog->slug)) {
+                $blog->slug = $blog->generateSlug();
+            }
+        });
+    }
+
+    public function generateSlug(): string
+    {
+        $title = $this->title;
+        $base = is_array($title) ? ($title['az'] ?? reset($title)) : $title;
+
+        $slug = Str::slug((string) $base);
+        $slug = $slug !== '' ? $slug : 'meqale';
+
+        $original = $slug;
+        $i = 1;
+        while (static::withTrashed()->where('slug', $slug)->exists()) {
+            $slug = $original.'-'.$i++;
+        }
+
+        return $slug;
+    }
 }
