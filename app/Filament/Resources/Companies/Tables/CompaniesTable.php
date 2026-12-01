@@ -19,8 +19,10 @@ class CompaniesTable
                     ->label('Şirkət Adı')
                     ->searchable()
                     ->words(5),
-                TextColumn::make('category.name')
+                TextColumn::make('category.name.az')
                     ->label('Kateqoriya')
+                    // JSON sütunda dil segmenti belirtilmezse Filament ham JSON
+                    // metninde arar; bu yüzden açıkça 'az' path'i kullanılıyor.
                     ->searchable()
                     ->badge(),
                 IconColumn::make('is_verified')

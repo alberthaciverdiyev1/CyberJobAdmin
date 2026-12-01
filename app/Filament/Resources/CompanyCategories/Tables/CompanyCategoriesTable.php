@@ -9,7 +9,6 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ReplicateAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 
 class CompanyCategoriesTable
 {
@@ -19,9 +18,7 @@ class CompanyCategoriesTable
             ->columns([
                 TextColumn::make('name.az')
                     ->label('Kateqoriya Adı')
-                    ->searchable(query: function ($query, string $search): Builder {
-                        return $query->where('company_categories.name->>az', 'ilike', "%{$search}%");
-                    }),
+                    ->searchable(['name->az', 'name->en', 'name->ru']),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

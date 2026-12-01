@@ -7,7 +7,6 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -20,9 +19,9 @@ class VacanciesTable
             ->columns([
                 TextColumn::make('name.az')
                     ->label('Vakansiya')
-                    ->searchable(query: function ($query, string $search) {
-                        return $query->where('vacancies.name->>az', 'ilike', "%{$search}%");
-                    })
+                    // Filament, jsonb path'lerini kendisi doğru SQL'e çevirir.
+                    // Üç dilde de arama yapılır (az/en/ru).
+                    ->searchable(['name->az', 'name->en', 'name->ru'])
                     ->words(6),
                 TextColumn::make('company.name')
                     ->label('Şirkət')
@@ -31,10 +30,11 @@ class VacanciesTable
                 TextColumn::make('salary')
                     ->label('Maaş')
                     ->state(function ($record): string {
-                        if (!$record->min_salary && !$record->max_salary) {
+                        if (! $record->min_salary && ! $record->max_salary) {
                             return 'Razılaşma ilə';
                         }
-                        return ($record->min_salary ?? '0') . ' - ' . ($record->max_salary ?? '...');
+
+                        return ($record->min_salary ?? '0').' - '.($record->max_salary ?? '...');
                     })
                     ->badge()
                     ->color('success'),
