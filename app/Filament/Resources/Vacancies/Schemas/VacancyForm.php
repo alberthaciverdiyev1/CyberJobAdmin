@@ -146,6 +146,8 @@ class VacancyForm
                             ->image()
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
                             ->maxSize(5120)
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('vacancies/banners')
                             ->columnSpanFull(),
 

@@ -33,6 +33,7 @@ class SettingForm
                                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'])
                                     ->maxSize(5120)
                                     ->directory('settings')
+                                    ->disk('public')
                                     ->visibility('public')
                                     ->imageEditor(),
 
@@ -40,6 +41,7 @@ class SettingForm
                                     ->label('Favikon')
                                     ->image()
                                     ->directory('settings')
+                                    ->disk('public')
                                     ->visibility('public')
                                     ->imageEditor()
                                     ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon'])
