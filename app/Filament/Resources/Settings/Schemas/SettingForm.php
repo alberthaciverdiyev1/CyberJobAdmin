@@ -34,7 +34,6 @@ class SettingForm
                                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'])
                                     ->maxSize(5120)
                                     ->directory('settings')
-                                    ->disk('public')
                                     ->visibility('public')
                                     ->imageEditor(),
 
@@ -43,7 +42,6 @@ class SettingForm
                                     ->image()
                                     ->disk('public')
                                     ->directory('settings')
-                                    ->disk('public')
                                     ->visibility('public')
                                     ->imageEditor()
                                     ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon'])

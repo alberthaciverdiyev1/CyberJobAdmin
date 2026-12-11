@@ -22,9 +22,13 @@ class CompanyForm
                 Section::make('Şirkət Məlumatları')
                     ->schema([
                         Grid::make(3)->schema([
-                        TextInput::make('name')
-                            ->label('Şirkət Adı')
-                            ->required(),
+                            TextInput::make('name')
+                                ->label('Şirkət Adı')
+                                ->required(),
+                            TextInput::make('slug')
+                                ->label('URL (slug)')
+                                ->helperText('Boş buraxılsa şirkət adından avtomatik yaradılır. URL: /companies/{slug}')
+                                ->unique(ignoreRecord: true),
                             TextInput::make('email')
                                 ->email()
                                 ->required(),
@@ -62,28 +66,27 @@ class CompanyForm
                 Section::make('Media Bölməsi')
                     ->schema([
                         Grid::make(2)
-                        ->schema([
-                            FileUpload::make('logo')
-                                ->label('Şirkət Logosu')
-                                ->image()
-                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
-                                ->maxSize(5120)
-                                ->disk('public')
-                                ->visibility('public')
-                                ->directory('companies/logos'),
+                            ->schema([
+                                FileUpload::make('logo')
+                                    ->label('Şirkət Logosu')
+                                    ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                                    ->maxSize(5120)
+                                    ->disk('public')
+                                    ->visibility('public')
+                                    ->directory('companies/logos'),
 
-                            FileUpload::make('banner_image')
-                                ->label('Banner Şəkli')
-                                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
-                                ->maxSize(5120)
-                                ->disk('public')
-                                ->visibility('public')
-                                ->image()
-                                ->directory('companies/banners'),
-                        ])
+                                FileUpload::make('banner_image')
+                                    ->label('Banner Şəkli')
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+                                    ->maxSize(5120)
+                                    ->disk('public')
+                                    ->visibility('public')
+                                    ->image()
+                                    ->directory('companies/banners'),
+                            ]),
                     ])
                     ->columnSpanFull(),
-
 
                 Section::make('Status və Ayarlar')
                     ->schema([
@@ -108,7 +111,7 @@ class CompanyForm
                                     ->label('Aktiv')
                                     ->default(true)
                                     ->extraAttributes(['class' => 'mt-8']),
-                            ])
+                            ]),
                     ])->columnSpanFull(),
             ]);
     }

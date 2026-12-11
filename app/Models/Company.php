@@ -31,14 +31,12 @@ class Company extends Model
 
     protected static function booted(): void
     {
-        // Yeni şirkət üçün avtomatik, unikal slug.
-        static::creating(function (self $company) {
+        static::saving(function (self $company) {
+            // Yeni şirkətdə və ya slug boş buraxıldıqda avtomatik, unikal slug.
             if (blank($company->slug)) {
                 $company->slug = $company->generateSlug();
             }
-        });
 
-        static::saving(function (self $company) {
             if ($company->isDirty('is_verified')) {
                 $company->verified_at = $company->is_verified ? now() : null;
             }
@@ -52,7 +50,9 @@ class Company extends Model
 
         $original = $slug;
         $i = 1;
-        while (static::where('slug', $slug)->exists()) {
+        while (static::where('slug', $slug)
+            ->when($this->exists, fn ($query) => $query->whereKeyNot($this->getKey()))
+            ->exists()) {
             $slug = $original.'-'.$i++;
         }
 
