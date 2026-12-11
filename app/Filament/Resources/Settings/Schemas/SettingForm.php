@@ -132,15 +132,20 @@ class SettingForm
                                     ->label('SEO Açar Sözlər')
                                     ->placeholder('Açar söz əlavə et')
                                     ->separator(',')
-                                    ->afterStateHydrated(static function (TagsInput $component, mixed $state): void {
-                                        if (! is_array($state)) {
-                                            return;
+                                    // Filament 5-də `afterStateHydrated()` tək callback saxlayır və
+                                    // TagsInput-un daxili separator hydration-ını üzərinə yazırdı;
+                                    // buna görə bölmə+trim məntiqini `formatStateUsing()` ilə veririk.
+                                    ->formatStateUsing(static function (mixed $state): array {
+                                        if (is_array($state)) {
+                                            $keywords = $state;
+                                        } else {
+                                            $keywords = explode(',', (string) $state);
                                         }
 
-                                        $component->state(array_values(array_filter(
-                                            array_map(static fn (mixed $keyword): string => trim((string) $keyword), $state),
+                                        return array_values(array_filter(
+                                            array_map(static fn (mixed $keyword): string => trim((string) $keyword), $keywords),
                                             static fn (string $keyword): bool => $keyword !== '',
-                                        )));
+                                        ));
                                     })
                                     ->dehydrateStateUsing(static function (mixed $state): ?string {
                                         if (! is_array($state)) {
