@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // İki proje eyni verilənlər bazasını paylaşır. Ayarlar dəyişdikdə .NET
+    // saytının output cache-i təmizlənməlidir, əks halda dəyişiklik 5 dəqiqə
+    // gecikmə ilə görünür. Boş buraxılarsa heç bir xarici çağırış edilmir.
+    'website' => [
+        'cache_clear_url' => env('WEBSITE_CACHE_CLEAR_URL'),
+    ],
+
 ];

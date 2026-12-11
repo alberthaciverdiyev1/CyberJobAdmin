@@ -30,6 +30,7 @@ class SettingForm
                                 FileUpload::make('logo')
                                     ->label('Sayt Loqosu')
                                     ->image()
+                                    ->disk('public')
                                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'])
                                     ->maxSize(5120)
                                     ->directory('settings')
@@ -39,6 +40,7 @@ class SettingForm
                                 FileUpload::make('favicon')
                                     ->label('Favikon')
                                     ->image()
+                                    ->disk('public')
                                     ->directory('settings')
                                     ->visibility('public')
                                     ->imageEditor()
@@ -129,6 +131,29 @@ class SettingForm
                                 TagsInput::make('seo_keywords')
                                     ->label('SEO Açar Sözlər')
                                     ->placeholder('Açar söz əlavə et')
+                                    ->separator(',')
+                                    ->afterStateHydrated(static function (TagsInput $component, mixed $state): void {
+                                        if (! is_array($state)) {
+                                            return;
+                                        }
+
+                                        $component->state(array_values(array_filter(
+                                            array_map(static fn (mixed $keyword): string => trim((string) $keyword), $state),
+                                            static fn (string $keyword): bool => $keyword !== '',
+                                        )));
+                                    })
+                                    ->dehydrateStateUsing(static function (mixed $state): ?string {
+                                        if (! is_array($state)) {
+                                            $state = array_filter([trim((string) $state)]);
+                                        }
+
+                                        $keywords = array_filter(
+                                            array_map(static fn (mixed $keyword): string => trim((string) $keyword), $state),
+                                            static fn (string $keyword): bool => $keyword !== '',
+                                        );
+
+                                        return $keywords === [] ? null : implode(', ', $keywords);
+                                    })
                                     ->columnSpanFull(),
                             ]),
 
@@ -151,7 +176,7 @@ class SettingForm
                                     ->rows(4)
                                     ->columnSpanFull(),
                             ]),
-                    ])->columnSpanFull()
+                    ])->columnSpanFull(),
             ]);
     }
 }

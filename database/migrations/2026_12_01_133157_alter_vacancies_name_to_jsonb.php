@@ -10,6 +10,11 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // SQLite (test mühiti) JSONB tipini dəstəkləmir; bu miqrasiya yalnız PostgreSQL üçündür.
+        if (DB::getDriverName() !== 'pgsql') {
+            return;
+        }
+
         // `name` daha önce varchar(255) idi; model ise 'array' cast kullanıyordu.
         // Bu uyumsuzluk hem arama sorgularında (varchar ->> json path) hata
         // veriyor hem de üç dilli JSON 255 karakteri aşınca veri kaybına yol açıyordu.
@@ -29,6 +34,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (DB::getDriverName() !== 'pgsql') {
+            return;
+        }
+
         DB::statement(<<<'SQL'
             ALTER TABLE vacancies
             ALTER COLUMN name TYPE character varying(255)

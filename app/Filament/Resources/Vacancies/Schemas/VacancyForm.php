@@ -80,43 +80,43 @@ class VacancyForm
                 Section::make('Vakansiya Filtrləri')
                     ->schema([
                         Grid::make(2) // 2 sütunlu grid yaradırıq
-                        ->schema(function () {
-                            $parents = \App\Models\Filter::whereNull('parent_id')->get();
+                            ->schema(function () {
+                                $parents = Filter::whereNull('parent_id')->get();
 
-                            $selects = [];
+                                $selects = [];
 
-                            foreach ($parents as $parent) {
-                                $selects[] = Select::make('filter_group_' . $parent->id)
-                                    ->label($parent->name['az'] ?? 'Filtr')
-                                    ->options(
-                                        \App\Models\Filter::where('parent_id', $parent->id)
-                                            ->get()
-                                            ->pluck('name.az', 'id')
-                                    )
-                                    ->searchable()
-                                    ->preload()
-                                    ->afterStateHydrated(function ($component, $record) use ($parent) {
-                                        if ($record) {
-                                            $selectedId = $record->filters()
-                                                ->where('parent_id', $parent->id)
-                                                ->first()?->id;
-                                            $component->state($selectedId);
-                                        }
-                                    })
-                                    ->saveRelationshipsUsing(function ($record, $state) use ($parent) {
-                                        if ($state) {
-                                            $oldFilters = $record->filters()
-                                                ->where('parent_id', $parent->id)
-                                                ->pluck('filters.id');
+                                foreach ($parents as $parent) {
+                                    $selects[] = Select::make('filter_group_'.$parent->id)
+                                        ->label($parent->name['az'] ?? 'Filtr')
+                                        ->options(
+                                            Filter::where('parent_id', $parent->id)
+                                                ->get()
+                                                ->pluck('name.az', 'id')
+                                        )
+                                        ->searchable()
+                                        ->preload()
+                                        ->afterStateHydrated(function ($component, $record) use ($parent) {
+                                            if ($record) {
+                                                $selectedId = $record->filters()
+                                                    ->where('parent_id', $parent->id)
+                                                    ->first()?->id;
+                                                $component->state($selectedId);
+                                            }
+                                        })
+                                        ->saveRelationshipsUsing(function ($record, $state) use ($parent) {
+                                            if ($state) {
+                                                $oldFilters = $record->filters()
+                                                    ->where('parent_id', $parent->id)
+                                                    ->pluck('filters.id');
 
-                                            $record->filters()->detach($oldFilters);
-                                            $record->filters()->attach($state);
-                                        }
-                                    });
-                            }
+                                                $record->filters()->detach($oldFilters);
+                                                $record->filters()->attach($state);
+                                            }
+                                        });
+                                }
 
-                            return $selects;
-                        }),
+                                return $selects;
+                            }),
                     ])
                     ->columnSpanFull(),
                 Section::make('Əmək haqqı və Yaş')
@@ -144,6 +144,7 @@ class VacancyForm
                         FileUpload::make('banner_image')
                             ->label('Banner Şəkli')
                             ->image()
+                            ->disk('public')
                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
                             ->maxSize(5120)
                             ->directory('vacancies/banners')
@@ -196,7 +197,7 @@ class VacancyForm
                             Toggle::make('is_active')->label('Aktiv')->default(true)->inline(false),
                             Toggle::make('is_premium')->label('Premium')->inline(false),
                             Toggle::make('is_move_forward')->label('İrəli Çək')->inline(false),
-                        ])
+                        ]),
                     ])->columnSpanFull(),
             ]);
     }
